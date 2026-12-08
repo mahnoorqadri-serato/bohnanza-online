@@ -27,7 +27,10 @@ func on_bean_planted() -> void:
 	for i in fields.size():
 		if !fields[i].card or card.name == fields[i].card.name:
 			print("PLANTING BEAN INTO FIELD!")
-			fields[i].plant_bean(hand.dequeue()) #this actually pops it
+			var plant_successful : bool = fields[i].plant_bean(hand.dequeue()) #this actually pops it
+			#we should not fail the plant above, but if we do we have lost a card. really need to fix this mess
+			if !plant_successful:
+				push_error("just did an invalid plant. oops")
 			hand_changed.emit(hand) #redraw hand 
 			break
 	

@@ -2,7 +2,7 @@ extends Node
 
 var playerGuis: Array[Node2D] = []
 const TEMP_PLAYER_GUI = preload("res://Scenes/TempPlayerGUI.tscn")
-const GUI_HORZ_SPACING : int = 200
+const GUI_HORZ_SPACING : int = 250
 
 signal turn_started(player_index: int)
 signal turn_ended(player_index: int)

@@ -12,7 +12,7 @@ func plant_bean( new_card : BeanCard ) -> bool:
 		count += 1
 		card = new_card
 		return true
-	elif new_card != card:
+	elif new_card.name != card.name: #always compare names to compare cards, NOT obj reference
 		push_error( "Trying to plant a mismatched bean!" )
 		return false
 	
