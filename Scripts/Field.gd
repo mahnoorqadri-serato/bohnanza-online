@@ -1,12 +1,27 @@
 class_name Field
 extends RefCounted
 
-const card_data: BeanCardData = preload("res://Data/bean_card_data.tres")
+# const card_data: BeanCardData = preload("res://Data/bean_card_data.tres")
 
 # Index into card_data. -1 means the field is empty.
 var card: BeanCard = null
+var count: int = 0
+
+func plant_bean( new_card : BeanCard ) -> bool:
+	if !card:
+		count += 1
+		card = new_card
+		return true
+	elif new_card != card:
+		push_error( "Trying to plant a mismatched bean!" )
+		return false
+	
+	#adding to existing field
+	count += 1
+	return true
 
 
 func harvest() -> int:
 	print("harvest calleed!")
+	count = 0
 	return 0

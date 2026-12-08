@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dxl3b3ox2tsr2" path="res://Scripts/game_manager.gd" id="1_r5l72"]
 [ext_resource type="Script" uid="uid://c75ueu2kcv5c1" path="res://Scenes/button.gd" id="2_r5l72"]
-[ext_resource type="PackedScene" uid="uid://4xyh6c0okiuj" path="res://Scenes/TempPlayerGUI.tscn" id="3_50ct6"]
 
 [node name="TestScene" type="Node3D" unique_id=314350917]
 
@@ -16,8 +15,5 @@ offset_right = 636.0
 offset_bottom = 420.0
 text = "TURNN END"
 script = ExtResource("2_r5l72")
-
-[node name="TempPlayerGui" parent="." unique_id=54502975 instance=ExtResource("3_50ct6")]
-playerNumber = 1
 
 [connection signal="pressed" from="GameManager/Turn End Button" to="GameManager/Turn End Button" method="_on_pressed"]

@@ -53,8 +53,15 @@ func _ready() -> void:
 		add_child(gui) # to make it show on screen, so that _ready and @onready run
 		gui.set_player_label(new_player.id)
 		gui.set_player_hand(new_player.hand)
+		gui.set_player_field_label(new_player.fields)
 		gui.position.x += new_player.id * GUI_HORZ_SPACING
 		playerGuis.append( gui )
+		
+		# connect GUI to backend
+		gui.plantButton.plant_bean.connect(new_player.on_bean_planted)
+		new_player.fields_changed.connect(gui.set_player_field_label)
+		
+		#dump info
 		print("Player %d, Hand: %s, Fields: %s" % [new_player.id, new_player.hand.print(), new_player.print_fields()])
 	
 #	================== GAME STARTS

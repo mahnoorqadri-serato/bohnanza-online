@@ -8,6 +8,8 @@ var hand: Hand
 var fields: Array[Field] = []
 
 signal turn_started(player_index: int)
+signal plant_bean
+signal fields_changed(fields : Array[Field])
 
 func _init(player_id, field_count: int = 2) -> void:
 	id = player_id
@@ -16,6 +18,18 @@ func _init(player_id, field_count: int = 2) -> void:
 		fields.append(Field.new())
 		
 	connect("turn_started", on_turn_started)
+
+func on_bean_planted() -> void:
+	print("ON BEAN PLANTED")
+	var card : BeanCard = hand.get_top_card() #just to check the type
+	# if we have a matching field, we plant it
+	for i in fields.size():
+		if !fields[i].card or card.name == fields[i].card.name:
+			print("PLANTING BEAN INTO FIELD!")
+			fields[i].plant_bean(hand.dequeue()) #this actually pops it
+			break
+	fields_changed.emit(fields)
+	return
 
 func add_field() -> void:
 	if fields.size() >= MAX_FIELDS:
