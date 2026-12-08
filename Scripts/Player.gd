@@ -9,6 +9,7 @@ var fields: Array[Field] = []
 
 signal turn_started(player_index: int)
 signal plant_bean
+signal hand_changed
 signal fields_changed(fields : Array[Field])
 
 func _init(player_id, field_count: int = 2) -> void:
@@ -27,7 +28,9 @@ func on_bean_planted() -> void:
 		if !fields[i].card or card.name == fields[i].card.name:
 			print("PLANTING BEAN INTO FIELD!")
 			fields[i].plant_bean(hand.dequeue()) #this actually pops it
+			hand_changed.emit(hand) #redraw hand 
 			break
+	
 	fields_changed.emit(fields)
 	return
 

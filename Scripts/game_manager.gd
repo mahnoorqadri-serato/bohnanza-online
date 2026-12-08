@@ -59,6 +59,7 @@ func _ready() -> void:
 		
 		# connect GUI to backend
 		gui.plantButton.plant_bean.connect(new_player.on_bean_planted)
+		new_player.hand_changed.connect(gui.set_player_hand)
 		new_player.fields_changed.connect(gui.set_player_field_label)
 		
 		#dump info
