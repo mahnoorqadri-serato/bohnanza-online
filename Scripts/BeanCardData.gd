@@ -1,18 +1,20 @@
 class_name BeanCardData
 extends Resource
 
-# x = cards for 1 coin, y for 2, z for 3, w for 4. -1 means that payout is unused.
-const COFFEE_BEANOMETER: Vector4i = Vector4i(4, 7, 10, 12)
-const WAX_BEANOMETER: Vector4i = Vector4i(4, 7, 9, 11)
-const BLUE_BEANOMETER: Vector4i = Vector4i(4, 6, 8, 10)
-const CHILI_BEANOMETER: Vector4i = Vector4i(3, 6, 8, 9)
-const STINK_BEANOMETER: Vector4i = Vector4i(3, 5, 7, 8)
-const GREEN_BEANOMETER: Vector4i = Vector4i(3, 5, 6, 7)
-const SOY_BEANOMETER: Vector4i = Vector4i(2, 4, 6, 7)
-const BLACK_EYED_BEANOMETER: Vector4i = Vector4i(2, 4, 5, 6)
-const RED_BEANOMETER: Vector4i = Vector4i(2, 3, 4, 5)
-const GARDEN_BEANOMETER: Vector4i = Vector4i(-1, 2, 3, -1)
-const COCOA_BEANOMETER: Vector4i = Vector4i(-1, 2, 3, 4)
+# coins earned : number of beans needed. Missing keys mean that payout doesn't exist.
+const COFFEE_BEANOMETER: Dictionary[int, int] = {1: 4, 2: 7, 3: 10, 4: 12}
+const WAX_BEANOMETER: Dictionary[int, int] = {1: 4, 2: 7, 3: 9, 4: 11}
+const BLUE_BEANOMETER: Dictionary[int, int] = {1: 4, 2: 6, 3: 8, 4: 10}
+const CHILI_BEANOMETER: Dictionary[int, int] = {1: 3, 2: 6, 3: 8, 4: 9}
+const STINK_BEANOMETER: Dictionary[int, int] = {1: 3, 2: 5, 3: 7, 4: 8}
+const GREEN_BEANOMETER: Dictionary[int, int] = {1: 3, 2: 5, 3: 6, 4: 7}
+const SOY_BEANOMETER: Dictionary[int, int] = {1: 2, 2: 4, 3: 6, 4: 7}
+const BLACK_EYED_BEANOMETER: Dictionary[int, int] = {1: 2, 2: 4, 3: 5, 4: 6}
+const RED_BEANOMETER: Dictionary[int, int] = {1: 2, 2: 3, 3: 4, 4: 5}
+const GARDEN_BEANOMETER: Dictionary[int, int] = {2: 2, 3: 3}
+const COCOA_BEANOMETER: Dictionary[int, int] = {2: 2, 3: 3, 4: 4}
+
+@export var beanometer_data: Array[Dictionary] = [ ...same list... ]
 
 const COFFEE_FREQ: int = 24
 const WAX_FREQ: int = 22

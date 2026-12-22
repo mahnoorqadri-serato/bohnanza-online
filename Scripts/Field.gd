@@ -23,5 +23,13 @@ func plant_bean( new_card : BeanCard ) -> bool:
 
 func harvest() -> int: #return number of coins earnt
 	print("harvest calleed!")
-	count = 0
+	if card == null:
+		push_error("the field is soooo empty rn")
+		return 0
+	var coins = 0
+	print(card.beanometer)
+	for payout in card.beanometer: # a payout is the key, which 
+		if count >= beanometer[payout]: # value is num_beans_req
+			coins = maxi(coins, payout)
+
 	return 0
