@@ -6,10 +6,14 @@ extends Node2D
 @onready var plantButton: Button = $"Player/Plant Button"
 @onready var tradeButton: Button = $"Player/Trade Button"
 @onready var drawButton: Button = $"Player/Draw and End Turn Button"
+@onready var harvestButton1: Button = $"Player/Harvest button1"
+@onready var harvestButton2: Button = $"Player/Harvest button2"
+@onready var harvestButton3: Button = $"Player/Harvest button3"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	harvestButton1.FIELD_ID = 1
+	
 
 func set_player_label(id: int) -> void:
 	playerLabel.text = "Player " + str(id+1) #id is 0 indexed
@@ -28,6 +32,15 @@ func set_player_field_label(fields: Array[Field]) -> void:
 		else:
 			out.append("%s(%d)" % [field.card.name, field.count])
 	fieldsLabel.text = ", ".join(out)
+
+func set_number_visible_fields(num: int) -> void:
+	if num == 2:
+		harvestButton3.visible = false
+	elif num == 3:
+		harvestButton3.visible = true
+	else:
+		push_error( "Invalid number of fields" )
+	return
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

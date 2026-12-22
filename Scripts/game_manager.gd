@@ -54,6 +54,7 @@ func _ready() -> void:
 		gui.set_player_label(new_player.id)
 		gui.set_player_hand(new_player.hand)
 		gui.set_player_field_label(new_player.fields)
+		gui.set_number_visible_fields(2) #start with 2 until you unlock the 3rd
 		gui.position.x += new_player.id * GUI_HORZ_SPACING
 		playerGuis.append( gui )
 		

@@ -21,7 +21,9 @@ func plant_bean( new_card : BeanCard ) -> bool:
 	return true
 
 
-func harvest() -> int:
+func harvest() -> int: #return number of coins earnt
+	# ideally have a long press or something trigger this because you can still harvest and earn 0 coings, but unless I want to 
+	# put in an undo this is destructive
 	print("harvest calleed!")
 	count = 0
 	return 0

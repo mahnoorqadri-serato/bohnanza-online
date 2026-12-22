@@ -21,7 +21,6 @@ func _init(player_id, field_count: int = 2) -> void:
 	connect("turn_started", on_turn_started)
 
 func on_bean_planted() -> void:
-	print("ON BEAN PLANTED")
 	var card : BeanCard = hand.get_top_card() #just to check the type
 	# if we have a matching field, we plant it
 	for i in fields.size():
@@ -41,6 +40,10 @@ func add_field() -> void:
 	if fields.size() >= MAX_FIELDS:
 		return
 	fields.append(Field.new())
+
+func harvest_field( index: int ) -> void:
+	print( fields[index] )
+	fields[index].harvest()
 
 func print_fields() -> String:
 	var names: Array[String] = []
