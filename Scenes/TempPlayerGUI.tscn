@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://4upptmet4gwj" path="res://Scenes/plant_button.gd" id="2_og6m3"]
 [ext_resource type="Script" uid="uid://c1u4mshvnerv0" path="res://Scenes/trade_button.gd" id="3_18yxq"]
 [ext_resource type="Script" uid="uid://capy427whbuxe" path="res://Scenes/draw_and_end_turn_button.gd" id="4_t2imd"]
-[ext_resource type="Script" uid="uid://cryjoy62hjo23" path="res://Scenes/harvest_button.gd" id="5_18yxq"]
 
 [node name="TempPlayerGui" type="Node2D" unique_id=54502975]
 script = ExtResource("1_w0opn")
@@ -68,7 +67,6 @@ offset_top = 138.0
 offset_right = 106.0
 offset_bottom = 169.0
 text = "harvest1"
-script = ExtResource("5_18yxq")
 
 [node name="Harvest button2" type="Button" parent="Player" unique_id=1998755251]
 offset_left = 109.0
@@ -76,7 +74,6 @@ offset_top = 138.0
 offset_right = 185.0
 offset_bottom = 169.0
 text = "harvest2"
-script = ExtResource("5_18yxq")
 
 [node name="Harvest button3" type="Button" parent="Player" unique_id=172853586]
 offset_left = 188.0
@@ -84,4 +81,3 @@ offset_top = 139.0
 offset_right = 264.0
 offset_bottom = 170.0
 text = "harvest3"
-script = ExtResource("5_18yxq")

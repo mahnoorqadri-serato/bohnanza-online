@@ -63,6 +63,11 @@ func _ready() -> void:
 		new_player.hand_changed.connect(gui.set_player_hand)
 		new_player.fields_changed.connect(gui.set_player_field_label)
 		
+		# game_manager.gd, after add_child(gui) so the @onready vars are set
+		gui.harvestButton1.pressed.connect(new_player.harvest_field.bind(0))
+		gui.harvestButton2.pressed.connect(new_player.harvest_field.bind(1))
+		gui.harvestButton3.pressed.connect(new_player.harvest_field.bind(2))
+		
 		#dump info
 		print("Player %d, Hand: %s, Fields: %s" % [new_player.id, new_player.hand.print(), new_player.print_fields()])
 	

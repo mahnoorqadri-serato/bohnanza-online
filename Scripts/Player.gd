@@ -42,6 +42,8 @@ func add_field() -> void:
 	fields.append(Field.new())
 
 func harvest_field( index: int ) -> void:
+	# ideally have a long press or something trigger this because you can still harvest and earn 0 coings, but unless I want to 
+	# put in an undo this is destructive
 	print( fields[index] )
 	fields[index].harvest()
 

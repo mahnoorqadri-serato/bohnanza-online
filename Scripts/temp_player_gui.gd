@@ -10,9 +10,12 @@ extends Node2D
 @onready var harvestButton2: Button = $"Player/Harvest button2"
 @onready var harvestButton3: Button = $"Player/Harvest button3"
 
+signal on_harvest_field( field_index: int )
+var num_visible_fields : int = 2
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	harvestButton1.FIELD_ID = 1
+	pass
 	
 
 func set_player_label(id: int) -> void:
@@ -36,8 +39,10 @@ func set_player_field_label(fields: Array[Field]) -> void:
 func set_number_visible_fields(num: int) -> void:
 	if num == 2:
 		harvestButton3.visible = false
+		num_visible_fields = num
 	elif num == 3:
 		harvestButton3.visible = true
+		num_visible_fields = num
 	else:
 		push_error( "Invalid number of fields" )
 	return
